@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Приём на постоянную работу — сборка пакета</title>
+<style>
+  :root {
+    --ink: #1c1915;
+    --muted: #5c564c;
+    --line: #e4ddd2;
+    --paper: #f7f4ee;
+    --card: #fffdf9;
+    --accent: #1f4d3a;
+    --accent-soft: #e7f0ea;
+    --warn: #8a3d12;
+    --warn-bg: #fbf1e8;
+    --gap: #8a3d12;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font: 16px/1.45 "Segoe UI", "Iowan Old Style", Georgia, serif;
+  }
+  header, main { max-width: 920px; margin: 0 auto; padding: 28px 20px 12px; }
+  h1 { font-size: 1.55rem; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+  .chip {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.86rem;
+  }
+  form, .doc, .banner {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 18px 8px;
+    margin-bottom: 16px;
+  }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  legend { font-weight: 650; padding: 0; margin-bottom: 8px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  .full { grid-column: 1 / -1; }
+  label { display: block; font-size: 0.86rem; color: var(--muted); margin-bottom: 4px; }
+  input, select, textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  textarea { min-height: 72px; resize: vertical; }
+  .leave-row { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 8px; margin-bottom: 8px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 12px; }
+  button {
+    font: inherit;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    padding: 8px 14px;
+    cursor: pointer;
+  }
+  button.secondary { background: #fff; color: var(--accent); }
+  button.linkish { background: transparent; border-color: transparent; color: var(--warn); padding-inline: 8px; }
+  .hint { color: var(--muted); font-size: 0.86rem; margin: 0 0 12px; }
+  .banner { padding: 14px 18px; }
+  .banner strong { color: var(--warn); }
+  .doc { padding: 22px 26px 18px; }
+  .doc h2 { font-size: 1.15rem; margin: 0 0 4px; }
+  .doc .meta { color: var(--muted); font-size: 0.82rem; margin-bottom: 12px; }
+  .stamp {
+    display: inline-block;
+    border: 1px solid var(--warn);
+    color: var(--warn);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .gap {
+    color: var(--gap);
+    border-bottom: 1px dashed var(--gap);
+  }
+  ol.steps { padding-left: 1.2rem; }
+  ol.steps li { margin: 0 0 10px; }
+  .src { color: var(--muted); font-size: 0.82rem; }
+  .warn-line { background: var(--warn-bg); border-radius: 8px; padding: 8px 10px; margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; }
+  th, td { border-bottom: 1px solid var(--line); text-align: left; padding: 6px 8px 6px 0; vertical-align: top; }
+  .sign { margin-top: 18px; }
+  .sign p { margin: 8px 0; }
+  @media (max-width: 720px) {
+    .grid, .leave-row { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff; }
+    header, form, .no-print { display: none !important; }
+    main { max-width: none; padding: 0; }
+    .doc { border: 0; border-radius: 0; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Приём на постоянную работу</h1>
+  <p class="lead">Откройте этот файл в браузере, интернет не нужен. Заполните анкету и нажмите «Собрать пакет»: на экране появятся чек-лист и черновики. Заявление скачается в Word, весь пакет можно напечатать или сохранить в PDF. Сборщик подставляет ваши поля и оставляет в чек-листе только те шаги, которые для этого выбора есть в путеводителе. Подпись, сдача формы ПУ-2 и уведомления остаются за людьми.</p>
+  <div class="chips">
+    <span class="chip">Основное место, постоянно</span>
+    <span class="chip">Полная занятость</span>
+    <span class="chip">Обычный режим, как в ПВТР</span>
+  </div>
+</header>
+<main>
+<form id="form">
+  <div class="grid">
+    <div>
+      <label for="kind">Вид договора</label>
+      <select id="kind" name="kind">
+        <option value="indefinite">Бессрочный трудовой договор</option>
+        <option value="contract">Контракт</option>
+      </select>
+    </div>
+    <div>
+      <label for="military">Воинский учёт</label>
+      <select id="military" name="military">
+        <option value="no">Не военнообязанное лицо</option>
+        <option value="yes">Военнообязанное лицо</option>
+      </select>
+    </div>
+    <div>
+      <label for="pensioner">Пенсионер</label>
+      <select id="pensioner" name="pensioner">
+        <option value="no">Нет</option>
+        <option value="yes">Да, пенсионер</option>
+      </select>
+    </div>
+    <div>
+      <label for="start">Дата в заявлении и день начала работы</label>
+      <input id="start" name="start" type="date" title="В заявлении эта дата стоит у номера и в тексте «принять с …»">
+    </div>
+    <div>
+      <label for="fio">ФИО работника</label>
+      <input id="fio" name="fio" autocomplete="name" placeholder="в именительном: Иванова Мария Петровна">
+    </div>
+    <div>
+      <label for="director">ФИО директора</label>
+      <input id="director" name="director" placeholder="в именительном: Сидоров Иван Петрович">
+    </div>
+    <div>
+      <label for="address">Адрес работника</label>
+      <input id="address" name="address" placeholder="как в заявлении">
+    </div>
+    <div>
+      <label for="phone">Телефон работника</label>
+      <input id="phone" name="phone" placeholder="как в заявлении">
+    </div>
+    <div>
+      <label for="employer">Наниматель</label>
+      <input id="employer" name="employer" placeholder="можно оставить пустым">
+    </div>
+    <div>
+      <label for="position">Должность служащего или профессия рабочего</label>
+      <input id="position" name="position" placeholder="в именительном: главный бухгалтер">
+    </div>
+    <div>
+      <label for="unit">Структурное подразделение</label>
+      <input id="unit" name="unit" placeholder="в именительном: бухгалтерия">
+    </div>
+    <div class="full">
+      <p class="hint">ФИО, должность и подразделение пишите в именительном. В заявление они встают так: директор — дательный, работник в шапке — родительный, должность — родительный, подразделение — винительный. Подпись и название нанимателя остаются как введены.</p>
+    </div>
+    <div class="full">
+      <label for="pay">Условия оплаты труда</label>
+      <textarea id="pay" name="pay" placeholder="размер, структура, порядок. Пустое поле в документ не подставляется"></textarea>
+    </div>
+    <div class="full" id="contractFields" hidden>
+      <p class="hint">Для контракта путеводитель требует ещё срок (от 1 года до 5 лет), дни выплаты не реже двух раз в месяц и повышение тарифной ставки не более чем на 50%. Пустые поля останутся пропусками в черновике.</p>
+      <div class="grid">
+        <div class="full">
+          <label for="term">Срок контракта</label>
+          <input id="term" name="term" placeholder="например: 1 год, с 15.12.2026 по 14.12.2027">
+        </div>
+        <div>
+          <label for="payDays">Дни выплаты заработной платы</label>
+          <input id="payDays" name="payDays" placeholder="например: 15 и последнее число месяца">
+        </div>
+        <div>
+          <label for="raise">Повышение тарифной ставки (оклада)</label>
+          <input id="raise" name="raise" placeholder="например: на 10 процентов">
+        </div>
+      </div>
+    </div>
+    <div class="full">
+      <label>Дополнительные отпуска и продолжительность</label>
+      <div id="leaves"></div>
+      <button type="button" class="secondary" id="addLeave">Добавить отпуск</button>
+    </div>
+  </div>
+  <div class="actions">
+    <button type="submit" id="build">Собрать пакет</button>
+    <button type="button" class="secondary" id="sample">Подставить пример</button>
+    <button type="button" class="secondary no-print" id="print" hidden>Печать пакета</button>
+    <button type="button" class="secondary no-print" id="downloadApp" hidden>Скачать заявление.docx</button>
+  </div>
+</form>
+<div id="out"></div>
+</main>
+<script>
+const form = document.getElementById("form");
+const out = document.getElementById("out");
+const contractFields = document.getElementById("contractFields");
+const leavesBox = document.getElementById("leaves");
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+function gap(value, hint) {
+  const v = String(value ?? "").trim();
+  return v ? esc(v) : `<span class="gap">${esc(hint)}</span>`;
+}
+function ruDate(iso) {
+  if (!iso) return "";
+  const [y, m, d] = iso.split("-");
+  return y && m && d ? `${d}.${m}.${y}` : iso;
+}
+function addLeave(name = "", duration = "") {
+  const row = document.createElement("div");
+  row.className = "leave-row";
+  const nameInput = document.createElement("input");
+  nameInput.className = "leave-name";
+  nameInput.placeholder = "название отпуска";
+  nameInput.value = name;
+  const durInput = document.createElement("input");
+  durInput.className = "leave-duration";
+  durInput.placeholder = "продолжительность";
+  durInput.value = duration;
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.className = "linkish";
+  remove.textContent = "убрать";
+  remove.addEventListener("click", () => row.remove());
+  row.append(nameInput, durInput, remove);
+  leavesBox.append(row);
+}
+function readLeaves() {
+  return [...leavesBox.querySelectorAll(".leave-row")].map((row) => ({
+    name: row.querySelector(".leave-name").value.trim(),
+    duration: row.querySelector(".leave-duration").value.trim()
+  })).filter((item) => item.name || item.duration);
+}
+function leavesBlock(leaves) {
+  if (!leaves.length) return `<span class="gap">не указаны</span>`;
+  return "<ul>" + leaves.map((item) =>
+    `<li>${gap(item.name, "название")} — ${gap(item.duration, "продолжительность")}</li>`
+  ).join("") + "</ul>";
+}
+function syncKind() {
+  contractFields.hidden = form.kind.value !== "contract";
+}
+form.kind.addEventListener("change", syncKind);
+document.getElementById("addLeave").addEventListener("click", () => addLeave());
+addLeave();
+
+document.getElementById("sample").addEventListener("click", () => {
+  form.kind.value = "contract";
+  form.military.value = "yes";
+  form.pensioner.value = "no";
+  form.start.value = "2026-12-15";
+  form.fio.value = "Иванова Мария Петровна";
+  form.director.value = "Сидоров Иван Петрович";
+  form.address.value = "г. Минск, ул. Лесная, д. 1, кв. 2";
+  form.phone.value = "+375 29 000-00-00";
+  form.employer.value = "ООО «Север»";
+  form.position.value = "бухгалтер";
+  form.unit.value = "бухгалтерия";
+  form.pay.value = "Тарифный оклад 2000 белорусских рублей. Доплаты и надбавки — по положению об оплате труда.";
+  form.term.value = "1 год, с 15.12.2026 по 14.12.2027";
+  form.payDays.value = "15-е число и последний рабочий день месяца";
+  form.raise.value = "на 10 процентов";
+  leavesBox.replaceChildren();
+  addLeave("дополнительный поощрительный отпуск", "3 календарных дня");
+  syncKind();
+});
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const state = readState();
+  render(state);
+  document.getElementById("print").hidden = false;
+  document.getElementById("downloadApp").hidden = false;
+  document.getElementById("downloadApp").onclick = () => downloadApplication(state);
+});
+document.getElementById("print").addEventListener("click", () => window.print());
+
+function readState() {
+  const contract = form.kind.value === "contract";
+  return {
+    contract,
+    military: form.military.value === "yes",
+    pensioner: form.pensioner.value === "yes",
+    start: ruDate(form.start.value),
+    fio: form.fio.value.trim(),
+    director: form.director.value.trim(),
+    address: form.address.value.trim(),
+    phone: form.phone.value.trim(),
+    employer: form.employer.value.trim(),
+    position: form.position.value.trim(),
+    unit: form.unit.value.trim(),
+    pay: form.pay.value.trim(),
+    term: form.term.value.trim(),
+    payDays: form.payDays.value.trim(),
+    raise: form.raise.value.trim(),
+    leaves: readLeaves()
+  };
+}
+
+function render(s) {
+  const kindName = s.contract ? "контракт" : "трудовой договор на неопределенный срок";
+  const kindGenitive = s.contract ? "контракта" : "трудового договора на неопределенный срок";
+  const hasIncentive = s.leaves.some((item) => /поощр/i.test(item.name));
+  const warnings = [];
+  if (s.contract && !s.term) warnings.push("В контракте не назван срок. Путеводитель: не менее 1 года и не более 5 лет (гл. 9.1).");
+  if (s.contract && !s.payDays) warnings.push("В контракте не названы дни выплаты заработной платы. Выплата — не реже двух раз в месяц (гл. 9.3).");
+  if (s.contract && !hasIncentive) warnings.push("Среди дополнительных отпусков нет поощрительного. Для контракта он обязателен, до 5 календарных дней, с сохранением среднего заработка. Число дней сборщик сам не ставит (гл. 9.3).");
+  if (s.contract && !s.raise) warnings.push("Не указано повышение тарифной ставки (оклада). Для контракта это обязательная мера стимулирования, не более 50 процентов, если закон не разрешает больший размер (гл. 9.3).");
+  if (!s.pay) warnings.push("Условия оплаты труда пустые. Для любого договора это обязательное условие (гл. 6.4).");
+  if (!s.position) warnings.push("Не названа должность или профессия. Это обязательное условие договора и реквизит приказа (гл. 6.4, гл. 10).");
+
+  const steps = checklist(s);
+  const docs = [
+    docChecklist(s, steps, warnings, kindName),
+    docApplication(s, kindName, kindGenitive),
+    docFamiliarization(s),
+    s.contract ? docContract(s) : docAgreement(s),
+    docOrder(s, kindName),
+    docReceipt(s),
+    docBook(s, kindName),
+    docPu2(s, kindName)
+  ];
+  if (s.military) docs.push(docMilitary(s));
+  if (s.pensioner) docs.push(docPension(s));
+
+  out.innerHTML = docs.join("");
+  out.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function checklist(s) {
+  const steps = [
+    {
+      text: "Истребовать документ, удостоверяющий личность, трудовую книжку, документ об образовании или обучении и страховое свидетельство.",
+      source: "гл. 3.1"
+    }
+  ];
+  if (s.military) {
+    steps.push({
+      text: "Истребовать документы воинского учета и проверить их: соответствие паспортным данным, отметки о постановке на учет по месту жительства, подлинность. Без этих документов прием военнообязанного не оформлять. Если документ изымается для сверки с военкоматом — выдать расписку и не завершать прием до окончания проверки.",
+      source: "гл. 13.2.1, 13.2.2"
+    });
+  }
+  steps.push(
+    {
+      text: "Взять заявление о приеме по файлу «Заявление_прием.docx». В Word попадают дата, наниматель, директор, ФИО, адрес, телефон, должность, подразделение и вид договора. Закон не включает заявление в обязательный перечень.",
+      source: "гл. 3.2, форма Заявление_прием.docx"
+    },
+    {
+      text: "До подписания договора ознакомить работника под подпись с правилами внутреннего трудового распорядка и с правилами и инструкцией по охране труда. Если в организации есть должностная или рабочая инструкция, положение об оплате труда и коллективный договор — ознакомить и с ними.",
+      source: "гл. 4.1; для контракта условия контракта объясняются до его заключения, гл. 9.1"
+    },
+    {
+      text: s.contract
+        ? "Подписать контракт в двух экземплярах. Каждая страница нумеруется и подписывается сторонами. Второй экземпляр передать работнику. Срок — от 1 года до 5 лет."
+        : "Подписать трудовой договор на неопределенный срок в двух экземплярах. Каждая страница нумеруется и подписывается сторонами. Срок окончания не указывать. Второй экземпляр передать работнику.",
+      source: s.contract ? "гл. 9.1, 9.3" : "гл. 7.1, 7.2"
+    },
+    {
+      text: "После договора издать приказ о приеме. Распорядительное слово — «ПРИНЯТЬ». В приказе: ФИО, трудовая функция, дата начала, условия оплаты. Вид договора" + (s.contract ? " и срок контракта" : "") + " указать, потому что это условие данной работы. Объявить приказ работнику под подпись.",
+      source: "гл. 10.1, гл. " + (s.contract ? "9.10" : "7.3")
+    },
+    {
+      text: "Принять трудовую книжку на хранение, выдать расписку произвольной формы с реквизитами нанимателя и сделать запись в книге учета движения трудовых книжек.",
+      source: "гл. 3.1"
+    },
+    {
+      text: "Внести запись в трудовую книжку в течение 7 календарных дней после приказа. Формулировка записи должна совпадать с приказом и содержать вид договора" + (s.contract ? " (контракт)" : " (трудовой договор на неопределенный срок)") + ".",
+      source: "гл. 12.6, гл. " + (s.contract ? "9.11" : "7.4")
+    },
+    {
+      text: "На основании приказа подать в орган ФСЗН форму ПУ-2, тип формы — исходная. Число дней на подачу в этом путеводителе не названо: он отсылает к Правилам N 742 и Инструкции N 14.",
+      source: "гл. 7.3, гл. 3.1"
+    }
+  );
+  if (s.military) {
+    steps.push({
+      text: "Заполнить личную карточку воинского учета и в месячный срок со дня приема направить сведения о приеме в военкомат по месту жительства. Если работник состоит в запасе органов государственной безопасности — сведения идут в управление КГБ по области, не в военкомат.",
+      source: "гл. 13.2.3, 13.2.4"
+    });
+  }
+  if (s.pensioner) {
+    steps.push({
+      text: "Уведомить орган, осуществляющий пенсионное обеспечение, о приеме пенсионера. В главах 1–14 путеводителя этот шаг не расписан; обязанность указана в энциклопедии готовых решений к нему.",
+      source: "энциклопедия, ч. 1 ст. 93 Закона о пенсионном обеспечении"
+    });
+  }
+  steps.push({
+    text: "Если о свободном месте ранее сообщали органам по труду, занятости и социальной защите — сообщить о заполнении вакансии в течение 2 рабочих дней, по общему правилу через портал государственной службы занятости.",
+    source: "гл. 14"
+  });
+  return steps;
+}
+
+function shell(title, source, body) {
+  return `<article class="doc"><div class="stamp">Черновик · не подписан · не сдан</div><h2>${title}</h2><p class="meta">${source}</p>${body}</article>`;
+}
+
+function docChecklist(s, steps, warnings, kindName) {
+  const items = steps.map((step, index) =>
+    `<li>${step.text}<div class="src">Путеводитель «Прием на работу», ${esc(step.source)}</div></li>`
+  ).join("");
+  const flags = warnings.length
+    ? warnings.map((item) => `<div class="warn-line">${esc(item)}</div>`).join("")
+    : "<p>Пропусков обязательных полей, которые сборщик умеет заметить, нет. Юрист всё равно сверяет текст с примерной формой.</p>";
+  const who = s.military
+    ? "Воинский учет ведет лицо, ответственное за воинский учет, не кадровик «по умолчанию»."
+    : "Воинский учет в этот пакет не входит.";
+  return shell(
+    "Чек-лист действий",
+    "Порядок собран по главам путеводителя, не скопирован оттуда дословно.",
+    `<p><strong>Кого принимаем:</strong> ${gap(s.fio, "ФИО не указано")}, ${esc(kindName)}, основное место, полная занятость, обычный режим.</p>
+     <p><strong>Наниматель:</strong> ${gap(s.employer, "наниматель не указан")}.</p>
+     <p>${esc(who)} Личную карточку по форме Т-2 путеводитель не требует: её ведут, только если так решил сам наниматель (гл. 11).</p>
+     ${flags}
+     <ol class="steps">${items}</ol>`
+  );
+}
+
+function docApplication(s, kindName, kindGenitive) {
+  const director = declineFio(s.director, "dative");
+  const workerGen = declineFio(s.fio, "genitive");
+  const position = toGenitiveTitle(s.position);
+  const unit = toAccusativePlace(s.unit);
+  return shell(
+    "Заявление о приеме на работу",
+    "Форма файла «Заявление_прием.docx». Падежи в заявлении ставятся из именительного: директор — дательный, работник в шапке — родительный, должность — родительный, подразделение — винительный. Подпись — именительный.",
+    `<p style="text-align:center"><strong>ЗАЯВЛЕНИЕ</strong></p>
+     <p>${gap(s.start, "дата")} N ___</p>
+     <p>Директору ${gap(s.employer, "наниматель")}</p>
+     <p>${gap(director, "ФИО директора")}</p>
+     <p>${gap(workerGen, "ФИО работника")}</p>
+     <p>${gap(s.address, "адрес работника")}</p>
+     <p>тел.${gap(s.phone, "телефон работника")}</p>
+     <p>Прошу принять меня на должность ${gap(position, "должность")} в ${gap(unit, "наименование подразделения")} с ${gap(s.start, "дата")} с заключением ${esc(kindGenitive)} с окладом согласно штатному расписанию.</p>
+     <div class="sign"><p>Подпись</p><p>${gap(s.fio, "ФИО работника")}</p></div>`
+  );
+}
+
+function docFamiliarization(s) {
+  return shell(
+    "Лист ознакомления с локальными правовыми актами",
+    "гл. 4.1. Подпись ставит работник. Дата в листе фиксируется по порядку делопроизводства организации.",
+    `<p>Работник ${gap(s.fio, "ФИО")} до подписания ${s.contract ? "контракта" : "трудового договора"} ознакомлен(а) со следующими актами ${gap(s.employer, "наниматель")}:</p>
+     <table>
+       <tr><th>Акт</th><th>Когда обязателен</th><th>Подпись и дата</th></tr>
+       <tr><td>Правила внутреннего трудового распорядка</td><td>всегда</td><td></td></tr>
+       <tr><td>Правила и инструкция по охране труда</td><td>всегда</td><td></td></tr>
+       <tr><td>Должностная или рабочая инструкция по должности ${gap(s.position, "должность")}</td><td>если такой акт в организации есть</td><td></td></tr>
+       <tr><td>Положение об оплате труда</td><td>если оплата не расписана в правилах внутреннего трудового распорядка</td><td></td></tr>
+       <tr><td>Коллективный договор</td><td>если он действует</td><td></td></tr>
+     </table>
+     <p class="meta">Режим этой работы от правил внутреннего трудового распорядка не отличается, поэтому отдельное условие о режиме в договор не добавляется (гл. 6.4).</p>`
+  );
+}
+
+function commonTerms(s) {
+  return `<p>1. Наниматель: ${gap(s.employer, "наименование, а в чистовике ещё ФИО и должность подписывающего руководителя и основание его полномочий")}.</p>
+    <p>2. Работник: ${gap(s.fio, "ФИО")}.</p>
+    <p>3. Место работы — указанный наниматель${s.unit ? ", структурное подразделение: " + esc(s.unit) : ', <span class="gap">структурное подразделение</span>'}.</p>
+    <p>4. Трудовая функция: ${gap(s.position, "должность служащего или профессия рабочего")}. Наименование должно совпадать с квалификационным справочником или профессиональным стандартом и со штатным расписанием.</p>
+    <p>5. Работа является основным местом работы работника. Занятость полная.</p>
+    <p>6. День начала работы: ${gap(s.start, "дата не указана")}.</p>
+    <p>7. Режим труда и отдыха не отличается от общих правил нанимателя и определяется правилами внутреннего трудового распорядка.</p>
+    <p>8. Оплата труда: ${gap(s.pay, "размер, структура и порядок выплаты")}</p>
+    <p>9. Основные права и обязанности сторон определяются Трудовым кодексом, правилами внутреннего трудового распорядка и должностной (рабочей) инструкцией, с которыми работник ознакомлен.</p>
+    <p>10. Дополнительные отпуска:</p>${leavesBlock(s.leaves)}`;
+}
+
+function docAgreement(s) {
+  return shell(
+    "Трудовой договор на неопределенный срок",
+    "гл. 7.1, 7.2 и обязательные условия гл. 6.4. Это не примерная форма постановления N 155.",
+    `${commonTerms(s)}
+     <p>11. Договор заключен на неопределенный срок. Дата окончания не указывается.</p>
+     <p>Договор составлен в двух экземплярах. Каждая страница чистовика нумеруется и подписывается обеими сторонами. Один экземпляр хранится у нанимателя, второй передается работнику.</p>
+     <div class="sign">
+       <p>Наниматель _____________ / расшифровка _____________</p>
+       <p>Работник _____________ / ${gap(s.fio, "ФИО")}</p>
+       <p>Экземпляр договора получил(а) _____________ дата _____________</p>
+     </div>`
+  );
+}
+
+function docContract(s) {
+  const incentive = s.leaves.some((item) => /поощр/i.test(item.name))
+    ? "Продолжительность дополнительного поощрительного отпуска берется из списка выше. Средний заработок за него сохраняется. Закон говорит «до 5 календарных дней»: большее число в этот черновик не подставлять без отдельного основания."
+    : `<span class="gap">дополнительный поощрительный отпуск: название и число дней не указаны (не больше 5 календарных дней, с сохранением среднего заработка)</span>`;
+  return shell(
+    "Контракт",
+    "гл. 9.1 и 9.3 плюс общие условия гл. 6.4. Это не примерная форма постановления N 1180.",
+    `${commonTerms(s)}
+     <p>11. Контракт заключен на срок: ${gap(s.term, "от 1 года до 5 лет, даты начала и окончания срока")}.</p>
+     <p>12. Заработная плата выплачивается не реже двух раз в месяц, в следующие дни: ${gap(s.payDays, "дни выплаты")}. Если день выплаты совпадает с государственным праздником, праздничным или выходным днем, выплата производится накануне.</p>
+     <p>13. Аттестация проводится не реже одного раза в три года, если Президентом не установлен иной срок.</p>
+     <p>14. Дополнительные меры стимулирования труда. ${incentive} Повышение тарифной ставки (тарифного оклада): ${gap(s.raise, "размер, не более 50 процентов, если закон не разрешает больше")}.</p>
+     <p>15. Премии всех видов могут быть уменьшены или работник может быть их лишен, независимо от дисциплинарного взыскания, за отсутствие на рабочем месте без уважительных причин, за несвоевременное исполнение или неисполнение трудовых обязанностей без уважительных причин и за использование государственного имущества не в служебных целях.</p>
+     <p>16. Трудовой отпуск за соответствующий рабочий год уменьшается на число дней прогула либо умышленного неисполнения трудовых обязанностей более трех часов в течение рабочего дня без уважительных причин. После уменьшения отпуск составляет не меньше 24 календарных дней.</p>
+     <p>17. Не позднее чем за один месяц до истечения контракта работник письменно предупреждает нанимателя, намерен ли он продолжить или прекратить трудовые отношения. В тот же срок наниматель письменно предупреждает работника о продолжении отношений на условиях контракта, об их прекращении либо о заключении трудового договора на неопределенный срок.</p>
+     <p>Контракт составлен в двух экземплярах. Каждая страница чистовика нумеруется и подписывается обеими сторонами.</p>
+     <div class="sign">
+       <p>Наниматель _____________ / расшифровка _____________</p>
+       <p>Работник _____________ / ${gap(s.fio, "ФИО")}</p>
+       <p>Экземпляр контракта получил(а) _____________ дата _____________</p>
+     </div>`
+  );
+}
+
+function docOrder(s, kindName) {
+  const term = s.contract ? `<p>Срок контракта: ${gap(s.term, "срок не указан")}.</p>` : "";
+  return shell(
+    "Приказ о приеме на работу",
+    "гл. 10.1. Приказ издается после заключения договора и не может ему противоречить.",
+    `<p style="text-align:center">${gap(s.employer, "наниматель")}</p>
+     <p style="text-align:center"><strong>ПРИКАЗ</strong><br>о приеме на работу</p>
+     <p>№ _____________ &nbsp;&nbsp; дата _____________</p>
+     <p><strong>ПРИНЯТЬ</strong></p>
+     <p>${gap(s.fio, "фамилия, собственное имя, отчество")}</p>
+     <p>на работу по должности (профессии) ${gap(s.position, "трудовая функция")}${s.unit ? ", структурное подразделение: " + esc(s.unit) + "," : ""} с ${gap(s.start, "дата начала не указана")}.</p>
+     <p>Место работы — основное. Занятость полная. Режим труда и отдыха — по правилам внутреннего трудового распорядка нанимателя.</p>
+     <p>Условия оплаты труда: ${gap(s.pay, "или отсылка к подписанному договору")}</p>
+     <p>Дополнительные отпуска:</p>${leavesBlock(s.leaves)}
+     ${term}
+     <p>Основание: ${esc(kindName)}, подписанный сторонами.</p>
+     <div class="sign">
+       <p>Руководитель _____________ / расшифровка _____________</p>
+       <p>С приказом ознакомлен(а): подпись _____________ &nbsp; расшифровка _____________ &nbsp; дата _____________</p>
+     </div>`
+  );
+}
+
+function docReceipt(s) {
+  return shell(
+    "Расписка о приеме трудовой книжки на учет",
+    "гл. 3.1. Форма произвольная, с реквизитами нанимателя. Факт выдачи расписки затем отмечается в книге учета движения трудовых книжек.",
+    `<p>${gap(s.employer, "наниматель, реквизиты")}</p>
+     <p>Настоящей распиской подтверждается, что трудовая книжка работника ${gap(s.fio, "ФИО")} принята нанимателем на учет и хранение в связи с приемом на работу по основному месту работы с ${gap(s.start, "дата начала не указана")}.</p>
+     <p>Серия и номер трудовой книжки _____________</p>
+     <div class="sign"><p>Книжку сдал(а) _____________ &nbsp;&nbsp; Книжку принял(а) _____________ &nbsp;&nbsp; дата _____________</p></div>`
+  );
+}
+
+function docBook(s, kindName) {
+  const unit = s.unit ? ", структурное подразделение: " + esc(s.unit) : "";
+  const contractWords = s.contract
+    ? `Заключен контракт на срок ${gap(s.term, "срок контракта")}.`
+    : "Заключен трудовой договор на неопределенный срок.";
+  return shell(
+    "Формулировка записи в трудовую книжку",
+    "гл. 12.6. Запись вносится в течение 7 календарных дней после приказа и дословно следует его формулировке. Ниже — проект, который нужно сверить с уже подписанным приказом.",
+    `<table>
+       <tr><th>Графа</th><th>Что вписать</th></tr>
+       <tr><td>3, заголовок</td><td>полное наименование нанимателя: ${gap(s.employer, "наниматель")}</td></tr>
+       <tr><td>1</td><td>порядковый номер записи</td></tr>
+       <tr><td>2</td><td>${gap(s.start, "дата приема не указана")}</td></tr>
+       <tr><td>3</td><td>Принят(а) на работу${unit} на должность (профессию) ${gap(s.position, "должность")}. ${contractWords}</td></tr>
+       <tr><td>4</td><td>приказ от _____________ № _____________</td></tr>
+     </table>`
+  );
+}
+
+function docPu2(s, kindName) {
+  return shell(
+    "Что перенести в форму ПУ-2",
+    "гл. 7.3. Это не бланк ФСЗН. Тип формы — исходная. Подается на основании приказа о приеме.",
+    `<table>
+       <tr><td>Работник</td><td>${gap(s.fio, "ФИО")}</td></tr>
+       <tr><td>Наниматель</td><td>${gap(s.employer, "наниматель")}</td></tr>
+       <tr><td>Дата приема</td><td>${gap(s.start, "дата не указана")}</td></tr>
+       <tr><td>Должность, профессия</td><td>${gap(s.position, "должность")}. Код по ОКРБ в этот черновик не подбирается.</td></tr>
+       <tr><td>Вид договора</td><td>${esc(kindName)}</td></tr>
+       <tr><td>Номер и дата приказа</td><td><span class="gap">появятся после издания приказа</span></td></tr>
+     </table>
+     <p class="meta">Срок подачи в тексте этого путеводителя не указан. Перед отправкой его берет кадровик из Правил N 742 и Инструкции N 14, на которые путеводитель ссылается.</p>`
+  );
+}
+
+function docMilitary(s) {
+  return shell(
+    "Проект сведений о приеме лица, подлежащего воинскому учету",
+    "гл. 13.2.4. Установленную форму приложение к постановлению Минобороны этот лист не заменяет. Срок — месяц со дня приема.",
+    `<p>Куда: военный комиссариат (обособленное подразделение) по месту жительства работника. Если работник состоит или обязан состоять в запасе органов государственной безопасности — управление Комитета государственной безопасности по области.</p>
+     <p>От: ${gap(s.employer, "наниматель")}</p>
+     <p>Сообщаем, что ${gap(s.fio, "ФИО")} принят(а) на работу по основному месту работы с ${gap(s.start, "дата не указана")} на должность ${gap(s.position, "должность")}.</p>
+     <p>Документ воинского учета, по которому заполнена личная карточка: _____________</p>
+     <div class="sign"><p>Лицо, ответственное за воинский учет _____________ дата _____________</p></div>`
+  );
+}
+
+const TEMPLATE_B64 = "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";
+
+function xmlDecode(s) {
+  return s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'");
+}
+function xmlEscape(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function applyEnding(word, cut, ending) {
+  if (!ending) return word;
+  const base = word.slice(0, word.length - cut);
+  const sample = word.slice(word.length - cut);
+  let cased = ending;
+  if (sample === sample.toUpperCase() && sample !== sample.toLowerCase()) cased = ending.toUpperCase();
+  else if (sample[0] === sample[0].toUpperCase() && sample[0] !== sample[0].toLowerCase()) {
+    cased = ending[0].toUpperCase() + ending.slice(1);
+  }
+  return base + cased;
+}
+function addEnding(word, ending) {
+  if (!ending) return word;
+  const last = word.slice(-1);
+  const cased = last === last.toUpperCase() && last !== last.toLowerCase() ? ending.toUpperCase() : ending;
+  return word + cased;
+}
+function isInitial(word) {
+  return /^[А-ЯЁA-Z]\.?$/i.test(word) || /^[А-ЯЁA-Z]\.[А-ЯЁA-Z]\.?$/i.test(word);
+}
+const MALE_A_NAMES = { никита: 1, илья: 1, кузьма: 1, фома: 1, лука: 1, данила: 1, савва: 1 };
+function detectGender(parts) {
+  const patronymic = (parts[2] || "").toLowerCase().replace(/\./g, "");
+  if (/(вич|ьич)$/.test(patronymic)) return "m";
+  if (/(вна|чна)$/.test(patronymic)) return "f";
+  const name = parts[1] && !isInitial(parts[1]) ? parts[1].toLowerCase() : "";
+  if (MALE_A_NAMES[name]) return "m";
+  if (/[ая]$/.test(name) && name.length > 2) return "f";
+  const surname = (parts[0] || "").toLowerCase();
+  if (/(ова|ева|ёва|ина|ына|ская|цкая|ая|яя)$/.test(surname)) return "f";
+  return "m";
+}
+function declineFeminineNoun(word, gramCase) {
+  const low = word.toLowerCase();
+  const maps = {
+    ия: { genitive: "ии", dative: "ии", accusative: "ию", instrumental: "ией", prepositional: "ии" },
+    а: null,
+    я: { genitive: "и", dative: "е", accusative: "ю", instrumental: "ей", prepositional: "е" }
+  };
+  if (/ия$/i.test(low)) return applyEnding(word, 2, maps.ия[gramCase]);
+  if (/а$/i.test(low)) {
+    const stem = low.slice(-2, -1);
+    const gen = /[гкхжчшщ]/.test(stem) ? "и" : "ы";
+    const map = { genitive: gen, dative: "е", accusative: "у", instrumental: "ой", prepositional: "е" };
+    return applyEnding(word, 1, map[gramCase]);
+  }
+  if (/я$/i.test(low)) return applyEnding(word, 1, maps.я[gramCase]);
+  return word;
+}
+function declineMasculineNoun(word, gramCase, animate) {
+  const low = word.toLowerCase();
+  if (/й$/i.test(low)) {
+    const map = { genitive: "я", dative: "ю", accusative: animate ? "я" : "", instrumental: "ем", prepositional: "е" };
+    const end = map[gramCase];
+    return end ? applyEnding(word, 1, end) : word;
+  }
+  if (/ь$/i.test(low)) {
+    const map = { genitive: "я", dative: "ю", accusative: animate ? "я" : "", instrumental: "ем", prepositional: "е" };
+    const end = map[gramCase];
+    return end ? applyEnding(word, 1, end) : word;
+  }
+  const hiss = /[жчшщц]$/i.test(low);
+  const map = {
+    genitive: "а",
+    dative: "у",
+    accusative: animate ? "а" : "",
+    instrumental: hiss ? "ем" : "ом",
+    prepositional: "е"
+  };
+  return addEnding(word, map[gramCase] || "");
+}
+function declineAdjective(word, gramCase, gender, animate) {
+  let effective = gramCase;
+  if (gramCase === "accusative" && (gender === "n" || (gender === "m" && !animate))) effective = "nominative";
+  if (gramCase === "accusative" && gender === "m" && animate) effective = "genitive";
+  if (effective === "nominative") return word;
+  const low = word.toLowerCase();
+  const soft = /[гкх]ий$/i.test(low);
+  if (gender === "f" && /яя$/i.test(low)) {
+    return applyEnding(word, 2, { genitive: "ей", dative: "ей", accusative: "юю", instrumental: "ей", prepositional: "ей" }[effective]);
+  }
+  if (gender === "f" && /ая$/i.test(low)) {
+    return applyEnding(word, 2, { genitive: "ой", dative: "ой", accusative: "ую", instrumental: "ой", prepositional: "ой" }[effective]);
+  }
+  if (gender === "n" && /ее$/i.test(low)) {
+    return applyEnding(word, 2, { genitive: "его", dative: "ему", instrumental: "им", prepositional: "ем" }[effective]);
+  }
+  if (gender === "n" && /ое$/i.test(low)) {
+    return applyEnding(word, 2, { genitive: "ого", dative: "ому", instrumental: "ым", prepositional: "ом" }[effective]);
+  }
+  if (/ий$/i.test(low)) {
+    const map = soft
+      ? { genitive: "ого", dative: "ому", accusative: "ого", instrumental: "им", prepositional: "ом" }
+      : { genitive: "его", dative: "ему", accusative: "его", instrumental: "им", prepositional: "ем" };
+    return applyEnding(word, 2, map[effective]);
+  }
+  if (/(ый|ой)$/i.test(low)) {
+    return applyEnding(word, 2, { genitive: "ого", dative: "ому", accusative: "ого", instrumental: "ым", prepositional: "ом" }[effective]);
+  }
+  return word;
+}
+function declineSurname(word, gramCase, gender) {
+  if (isInitial(word) || gramCase === "nominative") return word;
+  if (word.includes("-")) {
+    return word.split("-").map((part) => declineSurname(part, gramCase, gender)).join("-");
+  }
+  const low = word.toLowerCase();
+  if (/(енко|ко|их|ых|ого|его|аго|яго|ово|ёво)$/i.test(low)) return word;
+  if (/[еёиоуыэю]$/i.test(low)) return word;
+  if (gender === "f" && !/[ая]$/i.test(low)) return word;
+  if (gender === "f" && /(ова|ева|ёва|ина|ына)$/i.test(low)) {
+    return applyEnding(word, 1, { genitive: "ой", dative: "ой", accusative: "у", instrumental: "ой", prepositional: "ой" }[gramCase]);
+  }
+  if (gender === "f" && /(ская|цкая|ая)$/i.test(low)) {
+    return applyEnding(word, 2, { genitive: "ой", dative: "ой", accusative: "ую", instrumental: "ой", prepositional: "ой" }[gramCase]);
+  }
+  if (gender === "f" && /яя$/i.test(low)) {
+    return applyEnding(word, 2, { genitive: "ей", dative: "ей", accusative: "юю", instrumental: "ей", prepositional: "ей" }[gramCase]);
+  }
+  if (gender === "f" && /[ая]$/i.test(low)) return declineFeminineNoun(word, gramCase);
+  if (/(ский|цкий|ской|цкой)$/i.test(low)) {
+    return applyEnding(word, 2, { genitive: "ого", dative: "ому", accusative: "ого", instrumental: "им", prepositional: "ом" }[gramCase]);
+  }
+  if (/(ов|ев|ёв|ин|ын)$/i.test(low)) {
+    return addEnding(word, { genitive: "а", dative: "у", accusative: "а", instrumental: "ым", prepositional: "е" }[gramCase]);
+  }
+  if (/(ый|ой)$/i.test(low)) {
+    return applyEnding(word, 2, { genitive: "ого", dative: "ому", accusative: "ого", instrumental: "ым", prepositional: "ом" }[gramCase]);
+  }
+  if (/ий$/i.test(low)) return declineAdjective(word, gramCase, "m", true);
+  if (/ь$/i.test(low) || /[^аеёиоуыэюя]$/i.test(low)) return declineMasculineNoun(word, gramCase, true);
+  return word;
+}
+function declineGiven(word, gramCase, gender) {
+  if (isInitial(word) || gramCase === "nominative") return word;
+  const low = word.toLowerCase();
+  if (gender === "f" || (gender === "m" && /[ая]$/i.test(low))) return declineFeminineNoun(word, gramCase);
+  return declineMasculineNoun(word, gramCase, true);
+}
+function declinePatronymic(word, gramCase, gender) {
+  if (isInitial(word) || gramCase === "nominative") return word;
+  const low = word.toLowerCase();
+  if (gender === "m" && /ич$/i.test(low)) {
+    return addEnding(word, { genitive: "а", dative: "у", accusative: "а", instrumental: "ем", prepositional: "е" }[gramCase]);
+  }
+  if (gender === "f" && /(овна|евна|ична)$/i.test(low)) {
+    return applyEnding(word, 1, { genitive: "ы", dative: "е", accusative: "у", instrumental: "ой", prepositional: "е" }[gramCase]);
+  }
+  return word;
+}
+function declineFio(fio, gramCase) {
+  const parts = String(fio || "").trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "";
+  if (gramCase === "nominative") return parts.join(" ");
+  const gender = detectGender(parts);
+  return parts.map((word, index) => {
+    if (isInitial(word)) return word;
+    if (index === 0) return declineSurname(word, gramCase, gender);
+    if (index === 1) return declineGiven(word, gramCase, gender);
+    return declinePatronymic(word, gramCase, gender);
+  }).join(" ");
+}
+const PLACE_HEADS = { отдел: 1, цех: 1, склад: 1, участок: 1, офис: 1, сектор: 1, департамент: 1, корпус: 1, филиал: 1, кабинет: 1, пост: 1 };
+const PREPS = { по: 1, в: 1, во: 1, на: 1, с: 1, со: 1, для: 1, из: 1, от: 1, при: 1, о: 1, об: 1, и: 1, к: 1, ко: 1 };
+function isAdjective(word) {
+  return /(ый|ий|ой|ая|яя|ое|ее)$/i.test(word);
+}
+function wordGender(word) {
+  const low = word.toLowerCase();
+  if (PLACE_HEADS[low]) return "m";
+  if (/ия$/i.test(low)) return "f";
+  if (/[ая]$/i.test(low)) return "f";
+  if (/(о|е|ие|мя)$/i.test(low)) return "n";
+  return "m";
+}
+function declinePhrase(phrase, gramCase, animate) {
+  const words = String(phrase || "").trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return "";
+  let head = -1;
+  if (!animate) {
+    for (let i = 0; i < words.length; i++) {
+      if (PLACE_HEADS[words[i].toLowerCase()]) { head = i; break; }
+    }
+  }
+  if (head < 0) {
+    for (let i = 0; i < words.length; i++) {
+      if (PREPS[words[i].toLowerCase()]) break;
+      if (!isAdjective(words[i])) { head = i; break; }
+    }
+  }
+  if (head < 0) head = 0;
+  const gender = wordGender(words[head]);
+  return words.map((word, index) => {
+    if (index > head) return word;
+    if (index === head) return gramCase === "nominative" ? word : (gender === "f" ? declineFeminineNoun(word, gramCase) : gender === "n" && gramCase === "genitive" ? declineNeuterGenitive(word) : gender === "n" ? word : declineMasculineNoun(word, gramCase, animate));
+    if (isAdjective(word)) return declineAdjective(word, gramCase, gender, animate);
+    return word;
+  }).join(" ");
+}
+function declineNeuterGenitive(word) {
+  const low = word.toLowerCase();
+  if (/ие$/i.test(low)) return applyEnding(word, 1, "я");
+  if (/о$/i.test(low)) return applyEnding(word, 1, "а");
+  if (/е$/i.test(low)) return applyEnding(word, 1, "я");
+  return word;
+}
+function toGenitiveTitle(phrase) {
+  return declinePhrase(phrase, "genitive", true);
+}
+function toAccusativePlace(phrase) {
+  return declinePhrase(phrase, "accusative", false);
+}
+function fillDocumentXml(xml, values) {
+  let workerSlot = 0;
+  return xml.replace(/<w:p\b[^>]*>[\s\S]*?<\/w:p>/g, (para) => {
+    const runs = [];
+    const re = /<w:t(\s[^>]*)?>([^<]*)<\/w:t>/g;
+    let match;
+    while ((match = re.exec(para))) runs.push(xmlDecode(match[2]));
+    if (!runs.length || !runs.join("").includes("{{")) return para;
+    let text = runs.join("");
+    text = text.replace(/\{\{ФИО работника\}\}/g, () => {
+      workerSlot += 1;
+      const value = workerSlot === 1 ? values["ФИО работника род"] : values["ФИО работника"];
+      return String(value || "").trim() ? value : "{{ФИО работника}}";
+    });
+    for (const [key, val] of Object.entries(values)) {
+      if (key === "ФИО работника" || key === "ФИО работника род") continue;
+      if (!String(val || "").trim()) continue;
+      text = text.split("{{" + key + "}}").join(val);
+    }
+    let used = false;
+    return para.replace(/<w:t(\s[^>]*)?>([^<]*)<\/w:t>/g, (full, attrs) => {
+      if (!used) {
+        used = true;
+        return `<w:t xml:space="preserve">${xmlEscape(text)}</w:t>`;
+      }
+      return `<w:t${attrs || ""}></w:t>`;
+    });
+  });
+}
+function applicationValues(s) {
+  const kindGenitive = s.contract ? "контракта" : "трудового договора на неопределенный срок";
+  return {
+    "дата": s.start,
+    "Наниматель": s.employer,
+    "ФИО директора": declineFio(s.director, "dative"),
+    "ФИО работника": s.fio,
+    "ФИО работника род": declineFio(s.fio, "genitive"),
+    "адрес работника": s.address,
+    "телефон работника": s.phone,
+    "должность": toGenitiveTitle(s.position),
+    "наименование подразделения": toAccusativePlace(s.unit),
+    "вид договора": kindGenitive
+  };
+}
+const CRC_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    table[i] = c >>> 0;
+  }
+  return table;
+})();
+function crc32(bytes) {
+  let c = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+async function unzip(buffer) {
+  const view = new DataView(buffer);
+  let eocd = -1;
+  for (let i = buffer.byteLength - 22; i >= Math.max(0, buffer.byteLength - 22 - 65536); i--) {
+    if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error("В файле заявления не найден каталог zip");
+  const count = view.getUint16(eocd + 10, true);
+  let p = view.getUint32(eocd + 16, true);
+  const files = {};
+  for (let n = 0; n < count; n++) {
+    const nameLen = view.getUint16(p + 28, true);
+    const extraLen = view.getUint16(p + 30, true);
+    const commentLen = view.getUint16(p + 32, true);
+    const compSize = view.getUint32(p + 20, true);
+    const method = view.getUint16(p + 10, true);
+    const localOffset = view.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(new Uint8Array(buffer, p + 46, nameLen));
+    const localNameLen = view.getUint16(localOffset + 26, true);
+    const localExtraLen = view.getUint16(localOffset + 28, true);
+    const dataStart = localOffset + 30 + localNameLen + localExtraLen;
+    const compressed = new Uint8Array(buffer, dataStart, compSize);
+    let data;
+    if (method === 0) data = compressed;
+    else if (method === 8) {
+      data = new Uint8Array(await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+    } else throw new Error("Неизвестный способ сжатия в заявлении: " + method);
+    files[name] = data;
+    p += 46 + nameLen + extraLen + commentLen;
+  }
+  return files;
+}
+function zipStore(files) {
+  const encoder = new TextEncoder();
+  const parts = [];
+  const central = [];
+  let offset = 0;
+  const names = Object.keys(files);
+  for (const name of names) {
+    const data = files[name];
+    const nameBytes = encoder.encode(name);
+    const crc = crc32(data);
+    const local = new DataView(new ArrayBuffer(30));
+    local.setUint32(0, 0x04034b50, true);
+    local.setUint16(4, 20, true);
+    local.setUint16(6, 0x0800, true);
+    local.setUint32(14, crc, true);
+    local.setUint32(18, data.length, true);
+    local.setUint32(22, data.length, true);
+    local.setUint16(26, nameBytes.length, true);
+    parts.push(new Uint8Array(local.buffer), nameBytes, data);
+    const cen = new DataView(new ArrayBuffer(46));
+    cen.setUint32(0, 0x02014b50, true);
+    cen.setUint16(4, 20, true);
+    cen.setUint16(6, 20, true);
+    cen.setUint16(8, 0x0800, true);
+    cen.setUint32(16, crc, true);
+    cen.setUint32(20, data.length, true);
+    cen.setUint32(24, data.length, true);
+    cen.setUint16(28, nameBytes.length, true);
+    cen.setUint32(42, offset, true);
+    central.push(new Uint8Array(cen.buffer), nameBytes);
+    offset += 30 + nameBytes.length + data.length;
+  }
+  let centralSize = 0;
+  for (const part of central) centralSize += part.length;
+  const eocd = new DataView(new ArrayBuffer(22));
+  eocd.setUint32(0, 0x06054b50, true);
+  eocd.setUint16(8, names.length, true);
+  eocd.setUint16(10, names.length, true);
+  eocd.setUint32(12, centralSize, true);
+  eocd.setUint32(16, offset, true);
+  return new Blob([...parts, ...central, new Uint8Array(eocd.buffer)], {
+    type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  });
+}
+function b64ToBytes(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+async function downloadApplication(s) {
+  if (!TEMPLATE_B64 || TEMPLATE_B64.startsWith("@@")) {
+    alert("Шаблон заявления не встроен в страницу.");
+    return;
+  }
+  const files = await unzip(b64ToBytes(TEMPLATE_B64).buffer);
+  const xmlName = "word/document.xml";
+  const xml = new TextDecoder().decode(files[xmlName]);
+  files[xmlName] = new TextEncoder().encode(fillDocumentXml(xml, applicationValues(s)));
+  const blob = zipStore(files);
+  const a = document.createElement("a");
+  const safeName = (s.fio || "без_ФИО").replace(/[\\/:*?"<>|]/g, " ");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Заявление_прием_" + safeName + ".docx";
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function docPension(s) {
+  return shell(
+    "Уведомление о приеме на работу пенсионера",
+    "Энциклопедия готовых решений «Прием на работу»: наниматель уведомляет орган, осуществляющий пенсионное обеспечение (ч. 1 ст. 93 Закона о пенсионном обеспечении). Адресат и бланк в путеводителе не приведены.",
+    `<p>Кому: орган, осуществляющий пенсионное обеспечение _____________</p>
+     <p>От: ${gap(s.employer, "наниматель")}</p>
+     <p>Сообщаем, что ${gap(s.fio, "ФИО")}, пенсионер, принят(а) на работу по основному месту работы с ${gap(s.start, "дата не указана")} на должность ${gap(s.position, "должность")}.</p>
+     <div class="sign"><p>Руководитель _____________ дата _____________</p></div>`
+  );
+}
+</script>
+</body>
+</html>
